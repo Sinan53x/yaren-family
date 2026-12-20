@@ -1,0 +1,198 @@
+/* Home-only overrides. app.css is owned by another unit; anything Home
+   needs beyond the shared styles lives here. */
+
+/* P2-1: bot-row text takes the slack so the "Bald" tag sits flush right. */
+.bot-row-text {
+  flex: 1;
+}
+
+.tag-bald {
+  margin-left: auto;
+  flex: none;
+}
+
+/* P2-10: family avatar discs. Unknown ids fall back to neutral fill. */
+.person-big {
+  background: var(--color-fill);
+  color: var(--color-ink-2);
+}
+
+.person-deniz {
+  background: var(--color-person-deniz-tint);
+  color: var(--color-person-deniz);
+}
+
+.person-mama {
+  background: var(--color-person-mama-tint);
+  color: var(--color-person-mama);
+}
+
+/* P3-2 (partial): a bit more air under the status bar on Home. */
+.lt {
+  padding-top: 16px;
+}
+
+/* P3-5 (partial): disabled "Bald" rows must not animate on press. */
+.bot-row:not(.dim):active {
+  transform: scale(0.97);
+}
+
+.bot-row.dim:active {
+  transform: none;
+}
+
+/* App icon in the "Yaren installieren" row (Safari only, hidden once installed). */
+.install-row-icon {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  clip-path: inset(0 round 13px);
+}
+
+/* F3/#13: dim "Bald" rows keep ink-2 text; only glyph and tag fade. */
+.bot-row.dim {
+  opacity: 1;
+}
+
+.bot-row.dim .bot,
+.bot-row.dim .tag-bald {
+  opacity: 0.5;
+}
+
+.bot-row.dim .bot-row-text .bn,
+.bot-row.dim .bot-row-text .bs {
+  color: var(--color-ink-2);
+}
+
+/* F3/#13: subtitles stay at ink-2 in Einfach-Modus. */
+.einfach .bot-row .bs {
+  color: var(--color-ink-2);
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+/* ios-home-mama: "Wartet auf dich" approval card + header gear + quick links. */
+
+.lt {
+  position: relative;
+}
+
+.home-gear {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  display: grid;
+  place-items: center;
+  color: var(--color-ink-2);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.home-gear:active {
+  transform: scale(0.97);
+}
+
+.home-links {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px;
+  margin-top: 12px;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  font-size: 14px;
+  font-weight: 620;
+  color: var(--color-ink);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.home-link:active {
+  transform: scale(0.97);
+}
+
+.home-link .badge {
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.inbox {
+  margin: 10px 16px 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+}
+
+.inbox .hd {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.home-screen > .scroll {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+}
+
+.bot-row .bs {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-screen .pg-home-acts .btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.inbox .hd .t {
+  font-size: 19px;
+  font-weight: 740;
+  font-variation-settings: "ROND" 85;
+  letter-spacing: -0.015em;
+}
+
+.inbox .hd .badge {
+  min-width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-gear:hover {
+    background: var(--color-fill);
+    color: var(--color-ink);
+  }
+
+  .home-link:hover {
+    background: var(--color-fill);
+  }
+}

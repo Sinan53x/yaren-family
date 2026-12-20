@@ -1,0 +1,23 @@
+.live-bot,
+.live-bot-small {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+.live-bot {
+  overflow: visible;
+  color: var(--color-ink-2, var(--ink-2, #6b6b6b));
+}
+
+.live-bot-interactive {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.live-bot-marks {
+  pointer-events: none;
+}

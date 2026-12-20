@@ -1,0 +1,15 @@
+{
+  "description": "An easier Grokbot alternative for your family: self-hosted AI helpers for food diary, meal plans, reminders and research, in a PWA simple enough for grandma. Bring your own LLM.",
+  "topics": [
+    "grokbot-alternative",
+    "self-hosted",
+    "family",
+    "pwa",
+    "ai-assistant",
+    "llm",
+    "openai-compatible",
+    "sqlite",
+    "react",
+    "hono"
+  ]
+}

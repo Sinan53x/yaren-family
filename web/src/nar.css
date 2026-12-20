@@ -1,0 +1,1025 @@
+/* Nar v0.2: AI item chips, the "Nar liest …" indicator, quiet item lines and
+   the desktop embedding. app.css and yaren.css stay untouched; everything
+   Nar-specific beyond the shared layout lives here. */
+
+/* "Nar liest …" while the AI parse is in flight (tea-2 like the work pill). */
+.nar-reading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-ink-3);
+}
+
+/* AI foods as one compact, wrapping line of chips inside the feedforward strip. */
+.nar-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex-basis: 100%;
+}
+
+.nar-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.nar-more {
+  background: transparent;
+  border-style: dashed;
+  color: var(--color-ink-3);
+}
+
+/* Small "Bearbeiten" text button at the end of the AI item chip row; it keeps
+   the what-pencil affordance once the full-sentence chip is hidden. */
+.nar-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: center;
+  min-height: 24px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+
+.nar-edit:active {
+  color: var(--color-ink);
+}
+
+/* Quiet secondary item line under a meal's what in the day overview. */
+.meal-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.meal-items {
+  font-size: 13px;
+  color: var(--color-ink-2);
+  line-height: 1.35;
+  margin-top: 1px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.einfach .nar-reading {
+  font-size: 16px;
+}
+
+.einfach .nar-chip {
+  font-size: 16px;
+  height: auto;
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+.einfach .nar-edit {
+  min-height: 36px;
+  font-size: 15px;
+}
+
+.einfach .meal-items {
+  font-size: 14px;
+}
+
+/* Same quiet line inside the edit sheet, under the "Was" field. */
+.sheet-items {
+  font-size: 13px;
+  color: var(--color-ink-3);
+  line-height: 1.4;
+  margin-top: 6px;
+}
+
+.einfach .sheet-items {
+  font-size: 15px;
+}
+
+/* The Nar screen is a size container, so it lays itself out by its own width (full page, split pane, phone)
+   instead of by the viewport. 640px+ is the roomy layout; below it the phone column. */
+.nar-screen {
+  position: relative; /* the edit sheet's scrim covers this screen, not the whole page */
+  container: nar / inline-size;
+}
+
+@container nar (min-width: 640px) {
+  .nar-screen .navbar,
+  .nar-screen .daybar,
+  .nar-screen .composer-dock {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .nar-screen .chat {
+    max-width: 720px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  /* "Home" leads nowhere on a screen that is already the home. */
+  .nar-screen .back {
+    display: none;
+  }
+}
+
+/* TimeSelect: the native time input, centred. iOS renders the value top-left inside a restyled
+   time input unless line-height and the inner value element are set explicitly. */
+input.time-native {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  margin-top: 10px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  line-height: 46px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Touch devices (iOS): drop the native chrome so it can be centred; the wheel still opens on tap. */
+@media (pointer: coarse) {
+  input.time-native {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+input.time-native::-webkit-date-and-time-value {
+  text-align: center;
+  margin: 0;
+  line-height: 46px;
+}
+
+input.time-native::-webkit-datetime-edit {
+  display: inline-flex;
+  justify-content: center;
+}
+
+.einfach input.time-native {
+  height: 52px;
+  font-size: 22px;
+  line-height: 50px;
+}
+
+/* ================= v0.3 capture: Foto · Barcode · Sprechen, quick picks, logged meal ================= */
+
+/* ---------- empty state (ios-nar-leer) ---------- */
+
+.nar-screen .chat.is-empty {
+  min-height: 100%;
+  padding: 0;
+  gap: 0;
+}
+
+.nar-screen .empty {
+  padding: 28px 28px 0;
+}
+
+.nar-screen .empty .sub {
+  max-width: 270px;
+}
+
+.caps3 {
+  display: flex;
+  gap: 8px;
+  padding: 26px 16px 0;
+}
+
+.caps3 .capture {
+  flex: 1;
+  min-width: 0;
+  min-height: 126px;
+  padding: 14px;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+  border: 0;
+  transition: transform 140ms var(--ease-out);
+}
+
+.caps3 .capture:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.caps3 .capture:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.caps3 .capture svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.75;
+}
+
+.caps3 .capture .tt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.caps3 .capture .t {
+  font-size: 15px;
+  font-weight: 620;
+}
+
+.caps3 .capture .s {
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 520;
+  opacity: 0.85;
+}
+
+.cap-nar {
+  background: var(--color-bot-nar-tint);
+  color: #b8322a;
+}
+
+.cap-papatya {
+  background: var(--color-bot-papatya-tint);
+  color: #8a6200;
+}
+
+.cap-lale {
+  background: var(--color-bot-lale-tint);
+  color: #1e46c8;
+}
+
+[data-theme="dark"] .cap-nar {
+  color: #ff918a;
+}
+
+[data-theme="dark"] .cap-papatya {
+  color: #f2b100;
+}
+
+[data-theme="dark"] .cap-lale {
+  color: #8fb0ff;
+}
+
+/* While listening the Sprechen tile breathes (opacity only, no layout). */
+.capture.live {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.capture.live svg {
+  animation: nar-breathe 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes nar-breathe {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
+.recent {
+  margin-top: auto;
+  padding: 18px 0 14px;
+}
+
+.recent .caps {
+  padding: 0 20px 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  font-size: 15px;
+  font-weight: 520;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 140ms var(--ease-out);
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+/* Keyboard open: the screen is short, keep the tiles and quick picks, drop the decoration. */
+.kb-open .nar-screen .empty .halo,
+.kb-open .nar-screen .empty .sub {
+  display: none;
+}
+
+.kb-open .nar-screen .empty {
+  padding-top: 8px;
+}
+
+.kb-open .caps3 {
+  padding-top: 14px;
+}
+
+.kb-open .caps3 .capture {
+  min-height: 84px;
+}
+
+.kb-open .recent {
+  padding-top: 12px;
+}
+
+/* ---------- kind notes (unknown barcode, not-food photo, mic off): a quiet bar above the composer ---------- */
+
+.note-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 16px 8px;
+  padding: 10px 6px 10px 16px;
+  border-radius: 16px;
+  background: var(--color-bot-papatya-tint);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-ink);
+  animation: rise 200ms var(--ease-out);
+}
+
+.note-bar > span {
+  flex: 1;
+  min-width: 0;
+  padding-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.note-bar .icon-btn {
+  flex: none;
+  background: transparent;
+  border-color: transparent;
+}
+
+.einfach .note-bar {
+  font-size: 17px;
+}
+
+.nar-screen .chat.is-empty .work-pill,
+.nar-screen .chat.is-empty .msg-bot.error {
+  margin: 12px 16px 0;
+}
+
+/* ---------- feedforward extras ---------- */
+
+.ff-photo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: none;
+}
+
+.ff-strip .ff-slot {
+  cursor: default;
+}
+
+.ff-strip .ff-kcal {
+  cursor: default;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.ff-strip button.ff-what {
+  max-width: 100%;
+}
+
+/* ---------- composer: "+" menu, listening bar ---------- */
+
+.icon-btn.on {
+  background: var(--color-bot-lale-tint);
+  color: var(--color-primary);
+  border-color: transparent;
+}
+
+.plus-menu {
+  position: absolute;
+  left: 10px;
+  bottom: calc(100% + 8px);
+  z-index: 6;
+  min-width: 180px;
+  padding: 6px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-float);
+  transform-origin: 0 100%;
+  animation: pop 180ms var(--ease-out);
+}
+
+.plus-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 520;
+  text-align: left;
+  color: var(--color-ink);
+}
+
+.plus-item:active {
+  background: var(--color-fill);
+}
+
+.plus-item .icon {
+  color: var(--color-ink-2);
+}
+
+.nar-screen .composer textarea.field {
+  font-size: 17px;
+}
+
+/* chat.css pushes a composer's icon button to the right (its model chip sits on the left);
+   Nar's bar reads "+  🎤  ✕ ........ send", so undo that here. */
+.nar-screen .composer .bar button.icon-btn {
+  margin-left: 0;
+}
+
+.nar-screen .composer .bar button.send {
+  margin-left: auto;
+}
+
+/* ---------- dictation mic ---------- */
+
+.nar-screen .composer .bar .icon-btn,
+.nar-screen .composer .bar .dictation-btn,
+.nar-screen .composer .bar .send {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+.nar-screen .composer .bar .dictation-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--color-fill);
+  color: var(--color-ink-2);
+  cursor: pointer;
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.nar-screen .composer .bar .dictation-btn::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 2px solid color-mix(in srgb, var(--color-primary) 58%, transparent);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.82);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+  pointer-events: none;
+}
+
+.nar-screen .composer .bar .dictation-btn.listening {
+  background: var(--color-bot-lale-tint);
+  color: var(--color-primary);
+}
+
+.nar-screen .composer .bar .dictation-btn.listening::after {
+  opacity: 0.28;
+  transform: scale(1);
+}
+
+.nar-screen .composer .bar .dictation-btn.listening.pulse::after {
+  opacity: 0.64;
+}
+
+.nar-screen .composer .bar .dictation-btn:active:not(:disabled),
+.nar-screen .composer .bar .icon-btn:active:not(:disabled),
+.nar-screen .composer .bar .send:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nar-screen .composer .bar .dictation-btn:hover {
+    background: color-mix(in srgb, var(--color-ink) 9%, transparent);
+    color: var(--color-ink);
+  }
+
+  .nar-screen .composer .bar .dictation-btn.listening:hover {
+    background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+    color: var(--color-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nar-screen .composer .bar .dictation-btn::after {
+    transition: opacity 150ms ease;
+    transform: none;
+  }
+
+  .nar-screen .composer .bar .dictation-btn.listening::after,
+  .nar-screen .composer .bar .dictation-btn.listening.pulse::after {
+    opacity: 0.42;
+  }
+}
+
+/* ---------- logged entry (ios-nar-eingetragen) ---------- */
+
+.nar-screen .anchor-block .msg-user,
+.nar-screen .anchor-block .msg-bot {
+  font-size: 17px;
+}
+
+.run {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.run .work-pill {
+  cursor: pointer;
+}
+
+.run-chev {
+  flex: none;
+  color: var(--color-ink-3);
+  transition: transform 200ms var(--ease-out);
+}
+
+.run-chev.open {
+  transform: rotate(90deg);
+}
+
+.run-steps {
+  list-style: none;
+  width: min(100%, 300px);
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--color-fill);
+  font-size: 13px;
+  color: var(--color-ink-2);
+  animation: rise 200ms var(--ease-out);
+}
+
+.run-steps li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0;
+}
+
+.run-steps .mono {
+  color: var(--color-ink-3);
+}
+
+/* The meal card itself is W3's CardView; the frame lets it span the chat column. */
+.meal-result .cv-meal .card {
+  max-width: 100%;
+}
+
+/* Tagesübersicht: slot grid with times and ticks. */
+.day-card.day {
+  margin-top: 2px;
+  padding: 12px 16px 10px;
+}
+
+.day .hd-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.day .hd-row .hd {
+  margin-bottom: 0;
+}
+
+.kcal-total {
+  font-size: 12px;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+
+.day .row {
+  display: flex;
+  margin-top: 10px;
+}
+
+.day .cell {
+  flex: 1 1 auto; /* widths follow the labels, so "Frühstück" never gets cut */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-left: 1px solid var(--color-line);
+  padding: 0 8px;
+}
+
+.day .cell:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.day .cell:last-child {
+  padding-right: 0;
+}
+
+.day .lb {
+  font-size: 11px;
+  font-weight: 620;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-3);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.day .tm {
+  font-size: 14px;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+
+.day .tm .more {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 520;
+  color: var(--color-ink-3);
+}
+
+.day .cell.mut .tm {
+  color: var(--color-ink-3);
+  font-weight: 400;
+}
+
+.tick {
+  width: 15px;
+  height: 15px;
+  color: var(--color-success);
+}
+
+.list-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 6px 0;
+  min-height: 32px;
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--color-primary);
+}
+
+.day .dg:first-of-type {
+  margin-top: 4px;
+}
+
+.meal-kcal {
+  font-size: 12px;
+  color: var(--color-ink-3);
+  margin-top: 1px;
+}
+
+/* ---------- barcode sheet (portal to <body>, so no card of ours can clip it) ---------- */
+
+.bc-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--vvtop, 0px);
+  height: var(--vvh, 100dvh);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+  background: #0e0e10;
+  color: #fff;
+  animation: sheet-up 400ms var(--ease-drawer);
+}
+
+.bc-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 6px 12px 6px 20px;
+}
+
+.bc-title {
+  font-size: 17px;
+  font-weight: 620;
+}
+
+.bc-x {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.bc-view {
+  position: relative;
+  flex: 1;
+  min-height: 120px;
+  margin: 0 16px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #1b1b1f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bc-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bc-reticle {
+  position: relative;
+  flex: none;
+  width: min(78%, 300px);
+  aspect-ratio: 3 / 2;
+  max-height: 80%;
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 9999px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.92);
+}
+
+.bc-line {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 12%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-bot-nar);
+  animation: bc-scan 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes bc-scan {
+  to {
+    top: 86%;
+  }
+}
+
+.bc-hint {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 520;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.bc-problem {
+  position: relative;
+  max-width: 320px;
+  padding: 24px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.bc-manual {
+  flex: none;
+  padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+}
+
+.bc-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 560;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.bc-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.bc-input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 18px; /* ≥16px: no iOS zoom */
+  letter-spacing: 0.06em;
+}
+
+.bc-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.bc-go {
+  height: 48px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+
+/* ---------- Einfach-Modus ---------- */
+
+.einfach .chip {
+  height: 46px;
+  font-size: 17px;
+}
+
+.einfach .caps3 .capture .t {
+  font-size: 17px;
+}
+
+.einfach .caps3 .capture .s {
+  font-size: 14px;
+}
+
+.einfach .list-toggle {
+  font-size: 16px;
+  min-height: 44px;
+}
+
+.einfach .plus-item {
+  height: 52px;
+  font-size: 17px;
+}
+
+.einfach .day .lb {
+  font-size: 12px;
+}
+
+.einfach .day .tm {
+  font-size: 16px;
+}
+
+.einfach .ff-strip .ff-kcal {
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capture.live svg,
+  .listen-dot,
+  .bc-line,
+  .bc-sheet,
+  .plus-menu,
+  .note-bar,
+  .run-steps {
+    animation: none;
+  }
+
+  .run-chev {
+    transition: none;
+  }
+}
+
+/* The date between the day buttons stays on one line (it only wraps when a language has a long weekday). */
+.nar-screen .daycur {
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* ---------- navbar actions (split view) ---------- */
+
+/* Mirrors .back: pinned to the right edge so the centred bot-chip never collides. */
+.nar-acts {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nar-act {
+  width: 36px;
+  height: 36px;
+  color: var(--color-ink-2);
+}
+
+/* The ✕ reuses chat.css's .xbtn; give it a little air from the chip on narrow panes. */
+.nar-acts .xbtn {
+  margin-left: 4px;
+}
+
+/* ---------- compact capture chips above the composer ---------- */
+
+.caps-mini {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.caps-mini::-webkit-scrollbar {
+  display: none;
+}
+
+.cap-mini {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+  transition: transform 140ms var(--ease-out);
+}
+
+.cap-mini .icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.9;
+}
+
+.cap-mini:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.cap-mini:disabled {
+  opacity: 0.55;
+}
+
+/* A "nacht" meal counts toward the ABEND cell; the tag says so quietly. */
+.day .cell .snack {
+  font-size: 10px;
+  font-weight: 620;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+.einfach .cap-mini {
+  height: 44px;
+  font-size: 16px;
+  padding: 0 16px;
+}
+
+.einfach .caps-mini {
+  padding-bottom: 10px;
+}

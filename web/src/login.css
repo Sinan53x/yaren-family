@@ -1,0 +1,20 @@
+.login .login-sub {
+  font-size: 19px;
+}
+
+.login .login-note,
+.login .login-error {
+  font-size: 16px;
+}
+
+.login .btn-block {
+  height: 52px;
+  min-height: 52px;
+  font-size: 18px;
+}
+
+.login .btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}

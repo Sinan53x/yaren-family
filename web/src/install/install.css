@@ -1,0 +1,211 @@
+/* Install guide, for "iOS — PWA · Installieren (Safari)"
+   Uses the Yaren tokens from web/src/styles/yaren.css;
+   body copy stays >= 19px for readability. */
+
+.install {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 19px;
+  line-height: 1.45;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(16px, env(safe-area-inset-top)) env(safe-area-inset-right) 0
+    env(safe-area-inset-left);
+}
+
+.install-skip {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: 16px;
+  z-index: 2;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 560;
+  color: var(--color-ink-3);
+  cursor: pointer;
+  padding: 8px 10px;
+  min-height: 44px;
+  border-radius: var(--radius-full);
+}
+
+.install-skip:active {
+  transform: scale(0.97);
+}
+
+.install-hero {
+  flex: none;
+  text-align: center;
+  padding: 18px 28px 0;
+}
+
+.install-aicon {
+  width: 64px;
+  height: 64px;
+}
+
+.install-title {
+  font-size: 29px;
+  margin-top: 8px;
+}
+
+.install-sub {
+  font-size: 19px;
+  color: var(--color-ink-2);
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+.install-cast {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 10px;
+  height: 66px;
+}
+
+.install-inner {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.install-halo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.install-halo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--color-bot-nar-tint);
+}
+
+.install-halo > .bot {
+  position: relative;
+  z-index: 1;
+}
+
+.install-steps {
+  list-style: none;
+  margin: 12px 22px 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: 6px 18px;
+}
+
+.install-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.install-step:first-child {
+  border-top: 0;
+}
+
+.install-num {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-bot-lale-tint);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 740;
+}
+
+.install-sic {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--color-primary);
+}
+
+.install-sic svg {
+  width: 26px;
+  height: 26px;
+}
+
+.install-sic svg[viewBox="0 0 180 180"] {
+  width: 28px;
+  height: 28px;
+}
+
+.install-tx {
+  font-size: 19px;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.install-tx b {
+  font-weight: 620;
+}
+
+.install-alt {
+  margin: 8px 8px 0;
+  text-align: center;
+  font-size: 15px;
+  color: var(--color-ink-2);
+}
+
+/* Single footer hint, not a card: points down at Safari's real toolbar. Centered,
+   because the menu button's position differs between Safari layouts/versions. */
+.install-hint {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 10px 22px max(10px, env(safe-area-inset-bottom));
+  color: var(--color-ink);
+}
+
+.install-hint-tx {
+  font-size: 20px;
+  font-weight: 620;
+  line-height: 1.2;
+}
+
+.install-hint-tx b {
+  color: var(--color-primary);
+  font-weight: 740;
+}
+
+.install-hint-arrow {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: var(--color-primary);
+}
+
+.notifications-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

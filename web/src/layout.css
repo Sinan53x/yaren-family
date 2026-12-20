@@ -1,0 +1,870 @@
+/* Desktop app shell + sidebar + split view. app.css owns the mobile shell;
+   these rules only widen it. Frame source: web-sidebar-viele-bots,
+   web-split-nar-reyhan, components. */
+
+@media (min-width: 900px) {
+  .app {
+    max-width: none;
+    margin: 0;
+    flex-direction: row;
+  }
+
+  .app-main {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-paper);
+  }
+
+  .app-main > .screen {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .app-main .composer-dock {
+    width: 100%;
+  }
+
+  /* ---------- sidebar ---------- */
+
+  .sidebar {
+    position: relative;
+    width: 280px;
+    flex: none;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px;
+    background: var(--color-sidebar);
+    border-right: 1px solid var(--color-line);
+  }
+
+  .app-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 2px 8px 12px;
+    font-size: 16px;
+    font-weight: 740;
+    letter-spacing: -0.01em;
+  }
+
+  .side-logo {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    display: block;
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    background: var(--color-fill);
+    border: 1px solid transparent;
+    color: var(--color-ink-3);
+    font-size: 14px;
+    cursor: text;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .search:focus-within {
+    background: var(--color-surface);
+    border-color: color-mix(in srgb, var(--color-primary) 42%, var(--color-line));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 12%, transparent);
+  }
+
+  .search .icon {
+    width: 15px;
+    height: 15px;
+    flex: none;
+  }
+
+  .search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 14px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .search input::placeholder {
+    color: var(--color-ink-3);
+  }
+
+  .search input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .side-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+
+  .sidebar .nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 10px;
+  }
+
+  .side-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--color-ink);
+    text-align: left;
+    transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
+  }
+
+  .side-item.active {
+    background: rgba(19, 19, 22, 0.07);
+  }
+
+  .side-item .lead {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    display: grid;
+    place-items: center;
+  }
+
+  .side-item .lead .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .side-item .lead .bot {
+    width: 22px;
+    height: 22px;
+  }
+
+  .side-item .person {
+    width: 22px;
+    height: 22px;
+    margin: 0 1px;
+    font-size: 11px;
+    flex: none;
+  }
+
+  .side-item .meta {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--color-ink-3);
+    flex: none;
+  }
+
+  .side-item .meta.kbd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .side-item .badge {
+    margin-left: auto;
+  }
+
+  .side-item:not(.alle):not(:disabled):active {
+    transform: scale(0.97);
+  }
+
+  .side-item.dim .bot,
+  .side-item.dim .person,
+  .side-item.dim .meta {
+    opacity: 0.5;
+  }
+
+  .side-item.dim .side-name {
+    color: var(--color-ink-2);
+  }
+
+  .side-item:disabled {
+    cursor: default;
+  }
+
+  .side-row {
+    display: flex;
+    align-items: center;
+  }
+
+  .side-row .side-item {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .side-split {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    margin-right: 4px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: var(--color-ink-3);
+    opacity: 0;
+    transition:
+      opacity 140ms ease,
+      background-color 140ms ease,
+      color 140ms ease,
+      transform 140ms var(--ease-out);
+  }
+
+  .side-split:active {
+    transform: scale(0.97);
+  }
+
+  .side-split:focus-visible {
+    opacity: 1;
+  }
+
+  .side-row.dim .side-split {
+    display: none;
+  }
+
+  .side-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 620;
+    color: var(--color-ink-3);
+    padding: 14px 10px 4px;
+  }
+
+  .side-label .chv {
+    width: 12px;
+    height: 12px;
+    flex: none;
+  }
+
+  .side-label .cnt {
+    margin-left: auto;
+    font-weight: 520;
+  }
+
+  .side-item.alle {
+    font-weight: 620;
+  }
+
+  .side-item.alle:active {
+    transform: scale(0.97);
+  }
+
+  .side-item.alle .meta {
+    font-weight: 520;
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .side-item.alle[aria-expanded="true"] .meta {
+    transform: translateX(2px);
+  }
+
+  .me {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+  }
+
+  .me.active {
+    border-color: var(--color-primary);
+  }
+
+  .me .person {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+    flex: none;
+  }
+
+  .me .who {
+    line-height: 1.25;
+    min-width: 0;
+  }
+
+  .me .n {
+    font-weight: 620;
+    font-size: 14px;
+  }
+
+  .me .r {
+    font-size: 12px;
+    color: var(--color-ink-3);
+  }
+
+  .me .icon-btn {
+    margin-left: auto;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink-3);
+    flex: none;
+  }
+
+  .me .icon-btn + .icon-btn {
+    margin-left: 0;
+  }
+
+  .side-empty {
+    padding: 14px 10px;
+    font-size: 13px;
+    color: var(--color-ink-3);
+  }
+
+  .navbar .back {
+    display: none;
+  }
+
+  /* F3/#12: Einfach-Modus gets the same bump as the rest of the shell. */
+  .einfach .side-item {
+    height: 44px;
+    font-size: 17px;
+  }
+
+  .einfach .me .n {
+    font-size: 16px;
+  }
+
+  .sidebar .sheet {
+    max-width: 400px;
+    margin-inline: auto;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .side-item:hover:not(.active):not(:disabled) {
+      background: var(--color-fill);
+    }
+
+    .side-row:hover .side-split {
+      opacity: 1;
+    }
+
+    .side-split:hover {
+      background: var(--color-fill);
+      color: var(--color-ink-2);
+    }
+
+    .me .icon-btn:hover {
+      background: var(--color-fill);
+      color: var(--color-ink-2);
+    }
+  }
+
+  /* ---------- Alle Bots panel (floating sheet, web-sidebar-viele-bots) ---------- */
+
+  .bots-panel {
+    position: absolute;
+    left: calc(100% + 8px);
+    bottom: 128px;
+    width: 380px;
+    max-height: calc(100dvh - 160px);
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+    box-shadow:
+      var(--shadow-float),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    overflow: hidden;
+    z-index: 20;
+    animation: pop 160ms var(--ease-out);
+    transform-origin: 0 100%;
+  }
+
+  [data-theme="dark"] .bots-panel {
+    box-shadow:
+      var(--shadow-float),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .bots-panel .sh-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    margin: 14px 14px 6px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    background: var(--color-fill);
+    border: 1px solid transparent;
+    color: var(--color-ink-3);
+    font-size: 14px;
+    flex: none;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .bots-panel .sh-search:focus-within {
+    background: var(--color-paper);
+    border-color: color-mix(in srgb, var(--color-primary) 42%, var(--color-line));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 12%, transparent);
+  }
+
+  .bots-panel .sh-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 14px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .bots-panel .sh-search input::placeholder {
+    color: var(--color-ink-3);
+  }
+
+  .bots-panel .sh-search input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .bots-panel .sh-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .bots-panel .sh-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px 4px;
+    font-size: 11px;
+    font-weight: 620;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  .sh-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 4px 10px;
+    margin: 0 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      transform 140ms var(--ease-out);
+  }
+
+  .sh-row:not(.dim):active {
+    transform: scale(0.97);
+  }
+
+  .sh-row .lead {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    display: grid;
+    place-items: center;
+  }
+
+  .sh-row .who {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .sh-row .nm {
+    font-size: 14px;
+    font-weight: 620;
+  }
+
+  .sh-row .jb {
+    font-size: 12px;
+    color: var(--color-ink-3);
+  }
+
+  .sh-row .pbtn {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    color: var(--color-ink-3);
+    border-radius: 8px;
+    transition:
+      color 140ms ease,
+      opacity 140ms ease,
+      transform 140ms var(--ease-out);
+  }
+
+  .sh-row .pbtn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .sh-row:not(.pinned) .pbtn {
+    opacity: 0.38;
+  }
+
+  .sh-row.pinned .pbtn {
+    color: var(--color-primary);
+  }
+
+  .sh-row .grip {
+    width: 18px;
+    flex: none;
+    color: var(--color-ink-3);
+    opacity: 0.65;
+    display: grid;
+    place-items: center;
+  }
+
+  .sh-row.dim {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .sh-empty {
+    padding: 10px 18px;
+    font-size: 13px;
+    color: var(--color-ink-3);
+  }
+
+  .sh-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+    margin-top: 8px;
+    padding: 11px 18px;
+    border-top: 1px solid var(--color-line);
+    font-size: 13px;
+    color: var(--color-ink-3);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sh-row:hover {
+      background: var(--color-fill);
+    }
+
+    .sh-row .pbtn:hover:not(:disabled) {
+      color: var(--color-ink);
+    }
+  }
+
+  /* ---------- split view (web-split-nar-reyhan) ---------- */
+
+  .app-main > .split {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+  }
+
+  .split {
+    flex: 1;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .pane-wrap {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .split-divider {
+    flex: none;
+    width: 9px;
+    margin: 0 -4px;
+    cursor: col-resize;
+    position: relative;
+    z-index: 3;
+    touch-action: none;
+  }
+
+  .split-divider::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--color-line);
+    transform: translateX(-50%) scaleX(0.5);
+    transition:
+      transform 150ms var(--ease-out),
+      background-color 150ms ease;
+  }
+
+  .split-divider:active::before {
+    background: var(--color-primary);
+    transform: translateX(-50%) scaleX(1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .split-divider:hover::before {
+      background: var(--color-ink-3);
+      transform: translateX(-50%) scaleX(1);
+    }
+  }
+
+  .pane {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .pane > .screen {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+[data-theme="dark"] .side-item.active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- text size (Settings → Textgröße) ---------- */
+/* Zoom only the main content so the desktop sidebar keeps its compact chrome. */
+
+@media (min-width: 900px) {
+  .app.text-gross .app-main {
+    zoom: 1.12;
+  }
+
+  .app.text-sehr-gross .app-main {
+    zoom: 1.25;
+  }
+}
+
+@media (max-width: 899px) {
+  .app.text-gross > .screen {
+    zoom: 1.12;
+  }
+
+  .app.text-sehr-gross > .screen {
+    zoom: 1.25;
+  }
+}
+
+@media (display-mode: standalone) {
+  .app {
+    padding-top: calc(env(safe-area-inset-top) + 8px);
+  }
+
+  .navbar {
+    background: var(--color-paper);
+  }
+}
+
+/* Split view: each pane has its own ✕, so Nar's "‹ Home" would only navigate away from the split. */
+.pane .nar-screen .back {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bots-panel {
+    animation: fade 150ms ease;
+  }
+}
+
+.back,
+.pg-back {
+  border-radius: var(--radius-full);
+  transition:
+    transform 140ms var(--ease-out),
+    opacity 140ms var(--ease-out),
+    background-color 140ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .back:hover {
+    background: var(--color-fill);
+  }
+
+  .pg-back:hover {
+    opacity: 0.75;
+  }
+}
+
+html.nav-forward::view-transition-group(root),
+html.nav-back::view-transition-group(root),
+html.nav-forward::view-transition-group(main-pane),
+html.nav-back::view-transition-group(main-pane) {
+  animation: none;
+}
+
+@media (max-width: 899.98px) {
+  html.nav-forward::view-transition,
+  html.nav-back::view-transition {
+    background: #000;
+  }
+
+  html.nav-forward::view-transition-old(root) {
+    z-index: 1;
+    animation: nav-forward-old 260ms var(--ease-drawer) both;
+  }
+
+  html.nav-forward::view-transition-new(root) {
+    z-index: 2;
+    animation: nav-forward-new 260ms var(--ease-drawer) both;
+  }
+
+  html.nav-back::view-transition-old(root) {
+    z-index: 2;
+    animation: nav-back-old 260ms var(--ease-drawer) both;
+  }
+
+  html.nav-forward::view-transition-new(root),
+  html.nav-back::view-transition-old(root) {
+    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.28);
+  }
+
+  html.nav-back::view-transition-new(root) {
+    z-index: 1;
+    animation: nav-back-new 260ms var(--ease-drawer) both;
+  }
+}
+
+@media (min-width: 900px) {
+  .app-main {
+    view-transition-name: main-pane;
+  }
+
+  html.nav-forward::view-transition-old(root),
+  html.nav-forward::view-transition-new(root),
+  html.nav-back::view-transition-old(root),
+  html.nav-back::view-transition-new(root) {
+    animation: none;
+  }
+
+  html.nav-forward::view-transition-old(main-pane),
+  html.nav-back::view-transition-old(main-pane) {
+    animation: nav-pane-out 120ms var(--ease-out) both;
+  }
+
+  html.nav-forward::view-transition-new(main-pane),
+  html.nav-back::view-transition-new(main-pane) {
+    animation: nav-pane-in 120ms var(--ease-out) both;
+  }
+}
+
+@media (max-width: 899.98px) and (prefers-reduced-motion: reduce) {
+  html.nav-forward::view-transition,
+  html.nav-back::view-transition {
+    background: transparent;
+  }
+
+  html.nav-forward::view-transition-old(root),
+  html.nav-back::view-transition-old(root) {
+    animation: nav-reduced-out 150ms var(--ease-out) both;
+  }
+
+  html.nav-forward::view-transition-new(root),
+  html.nav-back::view-transition-new(root) {
+    animation: nav-reduced-in 150ms var(--ease-out) both;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  html.nav-forward::view-transition,
+  html.nav-back::view-transition {
+    background: transparent;
+  }
+
+  html.nav-forward::view-transition-old(main-pane),
+  html.nav-back::view-transition-old(main-pane) {
+    animation: nav-reduced-out 150ms var(--ease-out) both;
+  }
+
+  html.nav-forward::view-transition-new(main-pane),
+  html.nav-back::view-transition-new(main-pane) {
+    animation: nav-reduced-in 150ms var(--ease-out) both;
+  }
+}
+
+@keyframes nav-forward-old {
+  to {
+    transform: translateX(-25%);
+    opacity: 0.82;
+  }
+}
+
+@keyframes nav-forward-new {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes nav-back-old {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes nav-back-new {
+  from {
+    transform: translateX(-25%);
+    opacity: 0.82;
+  }
+}
+
+@keyframes nav-pane-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes nav-pane-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes nav-reduced-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes nav-reduced-in {
+  from {
+    opacity: 0;
+  }
+}

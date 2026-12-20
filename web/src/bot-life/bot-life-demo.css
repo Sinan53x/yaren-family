@@ -1,0 +1,51 @@
+.bot-life-demo {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  padding: max(40px, env(safe-area-inset-top)) 24px max(40px, env(safe-area-inset-bottom));
+  background: var(--color-paper);
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
+  text-align: center;
+}
+
+.bot-life-demo header {
+  max-width: 460px;
+}
+
+.bot-life-demo h1 {
+  font-size: var(--text-title-1);
+  margin-top: 4px;
+}
+
+.bot-life-demo header p:last-child {
+  color: var(--color-ink-2);
+  margin-top: 8px;
+}
+
+.bot-life-demo-row {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 30px);
+  flex-wrap: wrap;
+}
+
+.bot-life-demo-bot {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--color-ink-2);
+  font-size: var(--text-footnote);
+}
+
+.bot-life-demo-faces {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 620px;
+}
