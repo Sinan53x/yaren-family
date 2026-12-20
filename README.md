@@ -1,6 +1,6 @@
 # Yaren
 
-An easier Grokbot alternative for your family: a small team of AI helpers that anyone at home can use from their phone's home screen. Self-hosted, private, and simple enough for grandma.
+An easier Grokbot alternative for your family: a small team of AI helpers that anyone at home can use from their phone's home screen. Self-hosted, private, and simple enough for your parents.
 
 <p align="center">
   <img src="docs/demo/demo.gif" alt="Yaren app walkthrough" width="760" />
@@ -12,7 +12,7 @@ An easier Grokbot alternative for your family: a small team of AI helpers that a
 
 ## Why Yaren (vs Grokbot)
 
-Grokbot is xAI's platform for setting up several specialised bots, each with its own role. Yaren takes the same idea, a team of helpers that each do one thing well, and makes it simple enough for the whole family: grandma opens an icon on her phone, types "2 Eier mit Brot um 11:00", and it's logged.
+Grokbot is xAI's platform for setting up several specialised bots, each with its own role. Yaren takes the same idea, a team of helpers that each do one thing well, and makes it simple enough for the whole family: your mum opens an icon on her phone, types "2 Eier mit Brot um 11:00", and it's logged.
 
 | | Yaren |
 | --- | --- |

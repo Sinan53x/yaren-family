@@ -9,6 +9,7 @@ import { tr } from "../i18n";
 import { BulbGlyph, CardGlyph, ChevronDownGlyph, PageGlyph, SearchGlyph, TerminalGlyph } from "./glyphs";
 import { PageHead } from "./PageHead";
 import { fmtMs, relTime } from "./time";
+import { useFirstVisit } from "./hooks";
 import "./pages.css";
 
 function StepIcon({ kind }: { kind: StepKind }) {
@@ -22,8 +23,10 @@ function stepLabel(s: RunStep): string {
   return k === "gedanke" ? "Gedanke" : k === "befehl" ? "Befehl" : k === "suche" ? "Suche" : k === "lesen" ? "Gelesen" : "Karte";
 }
 
-function Run({ entry, models, defaultOpen, index }: { entry: ActivityEntry; models: ModelOption[]; defaultOpen: boolean; index: number }) {
+function Run({ entry, models, defaultOpen, index, enter }: { entry: ActivityEntry; models: ModelOption[]; defaultOpen: boolean; index: number; enter: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
+  // Only a panel the person opens animates; the default-open one is just there.
+  const [toggled, setToggled] = useState(false);
   const bot = BOTS.find((b) => b.id === entry.botId);
   const model = models.find((m) => m.id === entry.model)?.label ?? entry.model?.split("/").pop() ?? null;
   const n = entry.steps.length;
@@ -32,8 +35,8 @@ function Run({ entry, models, defaultOpen, index }: { entry: ActivityEntry; mode
   const panelId = `run-${entry.messageId}`;
 
   return (
-    <article className="card pg-run pg-enter" style={{ ["--i" as string]: Math.min(index, 8) }}>
-      <button type="button" className="pg-run-h" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((v) => !v)}>
+    <article className={`card pg-run${enter ? " pg-enter" : ""}`} style={{ ["--i" as string]: Math.min(index, 8) }}>
+      <button type="button" className="pg-run-h" aria-expanded={open} aria-controls={panelId} onClick={() => { setToggled(true); setOpen((v) => !v); }}>
         <Bot name={entry.botId} size={28} small />
         <span className="pg-run-tx">
           <span className="pg-run-t">{entry.request || tr({ de: "Ohne Text", en: "No text", tr: "Metinsiz" })}</span>
@@ -57,7 +60,7 @@ function Run({ entry, models, defaultOpen, index }: { entry: ActivityEntry; mode
         </span>
       </button>
       {open && (
-        <div id={panelId} className="pg-run-body">
+        <div id={panelId} className={`pg-run-body${toggled ? " pg-run-body-in" : ""}`}>
           {n === 0 ? (
             <p className="card-meta">{tr({ de: "Diese Antwort kam ohne Zwischenschritte.", en: "This answer had no intermediate steps.", tr: "Bu yanıtın ara adımı yok." })}</p>
           ) : (
@@ -89,6 +92,7 @@ function Run({ entry, models, defaultOpen, index }: { entry: ActivityEntry; mode
 
 /** Aktivität: what the helpers actually did, one timeline per run, filterable by bot. */
 export function Activity({ me }: { me: Person }) {
+  const enter = useFirstVisit("activity");
   const [bot, setBot] = useState<BotId | "all">("all");
   const [family, setFamily] = useState(false);
   const entriesQuery = useQuery(activityKey(me.id, family || undefined), () => api.activity({ all: family || undefined }), {
@@ -144,7 +148,7 @@ export function Activity({ me }: { me: Person }) {
 
           <div className="pg-runs">
             {shown.map((e, i) => (
-              <Run key={e.messageId} entry={e} models={models} defaultOpen={i === 0} index={i} />
+              <Run key={e.messageId} entry={e} models={models} defaultOpen={i === 0} index={i} enter={enter} />
             ))}
           </div>
         </div>

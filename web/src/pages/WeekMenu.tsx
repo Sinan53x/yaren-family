@@ -13,7 +13,7 @@ import {
 import { tr } from "../i18n";
 import { navigate, useRoute } from "../router";
 import { CheckGlyph, PlusGlyph, XGlyph } from "./glyphs";
-import { useDesktop } from "./hooks";
+import { useDesktop, useFirstVisit } from "./hooks";
 import { INBOX_CHANGED } from "./InboxItemCard";
 import { PageHead } from "./PageHead";
 import { DishLibrary } from "../reyhan/DishLibrary";
@@ -241,6 +241,7 @@ type CookRequest = {
 
 export function WeekMenu({ me }: { me: Person }) {
   const desktop = useDesktop();
+  const enter = useFirstVisit("week-menu");
   const route = useRoute();
   const listQuery = useQuery(currentShoppingKey(me.id), () => api.currentShopping(), { events: [INBOX_CHANGED], everyMs: 60000 });
   const inboxQuery = useQuery(inboxKey(me.id), () => api.inbox(), { events: [INBOX_CHANGED], everyMs: 60000 });
@@ -360,14 +361,14 @@ export function WeekMenu({ me }: { me: Person }) {
           {tab === "week" ? (
             <div className="pg-mgrid">
               <div className="pg-mcol">
-                <div className="pg-enter" style={{ ["--i" as string]: 0 }}>
+                <div className={enter ? "pg-enter" : undefined} style={{ ["--i" as string]: 0 }}>
                   <LivingWeekPlan
                     onOpenCook={(request) => void openCook(request)}
                     onAskReyhan={askReyhan}
                   />
                 </div>
                 {!desktop && list && (
-                  <div className="card pg-enter" style={{ ["--i" as string]: 1, padding: 14 }}>
+                  <div className={`card${enter ? " pg-enter" : ""}`} style={{ ["--i" as string]: 1, padding: 14 }}>
                     <button type="button" className="btn btn-primary" style={{ width: "100%" }} onClick={() => setSheet(true)}>
                       {tr({ de: "Einkaufsliste öffnen", en: "Open shopping list", tr: "Alışveriş listesini aç" })}
                     </button>
@@ -375,13 +376,13 @@ export function WeekMenu({ me }: { me: Person }) {
                 )}
               </div>
               {desktop && (
-                <aside className="pg-mcol pg-enter" style={{ ["--i" as string]: 2 }} aria-label={tr({ de: "Einkaufsliste", en: "Shopping list", tr: "Alışveriş listesi" })}>
+                <aside className={`pg-mcol${enter ? " pg-enter" : ""}`} style={{ ["--i" as string]: 2 }} aria-label={tr({ de: "Einkaufsliste", en: "Shopping list", tr: "Alışveriş listesi" })}>
                   {shoppingPanel}
                 </aside>
               )}
             </div>
           ) : (
-            <div className="pg-enter" style={{ ["--i" as string]: 0 }}>
+            <div className={enter ? "pg-enter" : undefined} style={{ ["--i" as string]: 0 }}>
               <DishLibrary
                 initialImportUrl={importUrl}
                 onOpenRecipe={(dish) => setCook({ dish, slotContext: null })}

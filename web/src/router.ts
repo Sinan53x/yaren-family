@@ -166,7 +166,9 @@ function directionForPop(event?: PopStateEvent): NavDirection {
 
 function runRouteTransition(updateRoute: () => void, direction: NavDirection) {
   const doc = document as ViewTransitionDocument;
-  if (direction === "none" || typeof doc.startViewTransition !== "function") {
+  // Desktop switches panes from the sidebar: instant, like tabs. Only the phone's push/pop slides.
+  const desktop = window.matchMedia("(min-width: 900px)").matches;
+  if (direction === "none" || desktop || typeof doc.startViewTransition !== "function") {
     updateRoute();
     return;
   }

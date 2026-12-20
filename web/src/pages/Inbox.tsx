@@ -9,10 +9,12 @@ import { ChevronDownGlyph } from "./glyphs";
 import { INBOX_CHANGED, InboxItemCard } from "./InboxItemCard";
 import { PageHead } from "./PageHead";
 import { longDay } from "./time";
+import { useFirstVisit } from "./hooks";
 import "./pages.css";
 
 /** "Wartet auf dich": everything that needs a decision, resolved ones collapsed below. */
 export function Inbox({ me }: { me: Person }) {
+  const enter = useFirstVisit("inbox");
   const itemsQuery = useQuery(inboxKey(me.id), () => api.inbox(), { events: [INBOX_CHANGED] });
   const items = itemsQuery.data ?? null;
   const error = itemsQuery.error?.message ?? null;
@@ -63,7 +65,7 @@ export function Inbox({ me }: { me: Person }) {
           {n > 0 && (
             <div className="pg-wl">
               {open.map((it, i) => (
-                <div className="pg-enter" style={{ ["--i" as string]: i }} key={it.id}>
+                <div className={enter ? "pg-enter" : undefined} style={{ ["--i" as string]: i }} key={it.id}>
                   <InboxItemCard item={it} onResolved={(next) => itemsQuery.mutate((cur) => (cur ?? []).map((x) => (x.id === next.id ? next : x)))} />
                 </div>
               ))}

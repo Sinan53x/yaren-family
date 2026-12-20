@@ -10,6 +10,7 @@ import { tr } from "../i18n";
 import { CalendarGlyph, ChevronLeftGlyph, ChevronRightGlyph, ListGlyph, SearchGlyph } from "./glyphs";
 import { PageHead } from "./PageHead";
 import { relTime } from "./time";
+import { useFirstVisit } from "./hooks";
 import "./pages.css";
 
 type Filter = "all" | LibraryKind;
@@ -105,6 +106,7 @@ function DetailView({ entry, personId, onBack, backLabel }: { entry: LibraryEntr
 
 /** Bibliothek: menus, shopping lists and research answers, newest first, each opening a detail view. */
 export function Library({ me }: { me: Person }) {
+  const enter = useFirstVisit("library");
   const entriesQuery = useQuery(libraryKey(me.id), () => api.library(), { everyMs: 60000 });
   const entries = entriesQuery.data ?? null;
   const error = entriesQuery.error?.message ?? null;
@@ -148,7 +150,7 @@ export function Library({ me }: { me: Person }) {
       )}
       <ul className="pg-lib">
         {shown.map((e, i) => (
-          <li key={key(e)} className="pg-enter" style={{ ["--i" as string]: Math.min(i, 8) }}>
+          <li key={key(e)} className={enter ? "pg-enter" : undefined} style={{ ["--i" as string]: Math.min(i, 8) }}>
             <button type="button" className={`pg-lib-row${key(e) === openKey ? " on" : ""}`} aria-current={key(e) === openKey} onClick={() => setOpenKey(key(e))}>
               <Bot name={e.botId} size={28} small />
               <span className="pg-lib-tx">

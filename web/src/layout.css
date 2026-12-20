@@ -724,9 +724,7 @@
 }
 
 html.nav-forward::view-transition-group(root),
-html.nav-back::view-transition-group(root),
-html.nav-forward::view-transition-group(main-pane),
-html.nav-back::view-transition-group(main-pane) {
+html.nav-back::view-transition-group(root) {
   animation: none;
 }
 
@@ -762,29 +760,6 @@ html.nav-back::view-transition-group(main-pane) {
   }
 }
 
-@media (min-width: 900px) {
-  .app-main {
-    view-transition-name: main-pane;
-  }
-
-  html.nav-forward::view-transition-old(root),
-  html.nav-forward::view-transition-new(root),
-  html.nav-back::view-transition-old(root),
-  html.nav-back::view-transition-new(root) {
-    animation: none;
-  }
-
-  html.nav-forward::view-transition-old(main-pane),
-  html.nav-back::view-transition-old(main-pane) {
-    animation: nav-pane-out 120ms var(--ease-out) both;
-  }
-
-  html.nav-forward::view-transition-new(main-pane),
-  html.nav-back::view-transition-new(main-pane) {
-    animation: nav-pane-in 120ms var(--ease-out) both;
-  }
-}
-
 @media (max-width: 899.98px) and (prefers-reduced-motion: reduce) {
   html.nav-forward::view-transition,
   html.nav-back::view-transition {
@@ -798,23 +773,6 @@ html.nav-back::view-transition-group(main-pane) {
 
   html.nav-forward::view-transition-new(root),
   html.nav-back::view-transition-new(root) {
-    animation: nav-reduced-in 150ms var(--ease-out) both;
-  }
-}
-
-@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
-  html.nav-forward::view-transition,
-  html.nav-back::view-transition {
-    background: transparent;
-  }
-
-  html.nav-forward::view-transition-old(main-pane),
-  html.nav-back::view-transition-old(main-pane) {
-    animation: nav-reduced-out 150ms var(--ease-out) both;
-  }
-
-  html.nav-forward::view-transition-new(main-pane),
-  html.nav-back::view-transition-new(main-pane) {
     animation: nav-reduced-in 150ms var(--ease-out) both;
   }
 }
@@ -842,18 +800,6 @@ html.nav-back::view-transition-group(main-pane) {
   from {
     transform: translateX(-25%);
     opacity: 0.82;
-  }
-}
-
-@keyframes nav-pane-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes nav-pane-in {
-  from {
-    opacity: 0;
   }
 }
 

@@ -96,7 +96,7 @@ html.nav-back .pg-enter {
   .pg-scrim,
   .pg-skel span,
   .pg-conn-loading span,
-  .pg-run-body {
+  .pg-run-body-in {
     animation: none !important;
   }
 }
@@ -1476,6 +1476,9 @@ button.pg-row:active {
 .pg-run-body {
   padding: 2px 16px 16px;
   border-top: 1px solid var(--color-line);
+}
+
+.pg-run-body-in {
   animation: pgIn 200ms var(--ease-out) both;
 }
 
